@@ -1,0 +1,42 @@
+import serial
+import time
+import tkinter as tk
+
+root=tk.Tk()
+entry = tk.Entry(root)
+root.title=("3 Beechwood")
+root.geometry("500x350")
+entry.pack(pady=15)
+#button = tk.Button(root, text = "Get Data")
+#button.pack(pady=15)
+btn_on=tk.Button(root, text= "request data", width=20, command= lambda: send_command("a"))
+btn_on.pack(pady=15)
+btn_off=tk.Button(root, text= "request complete", width=20, command= lambda: send_command("On"))
+btn_off.pack(pady=5)
+
+
+label =tk.Label(root, text="3 Beechwood")
+label.pack(pady=15)
+#responselabel =tk.Label(root, text={response})
+#label.pack(pady=15)
+
+
+# Replace 'COM4' with your Arduino's port
+arduino = serial.Serial(port='/dev/ttyUSB0', baudrate=9600, timeout=1)
+time.sleep(2)  # Wait for Arduino to reset
+
+def send_command(cmd):
+    arduino.write(cmd.encode('utf-8'))  # Send bytes
+    time.sleep(0.1)
+   # response = arduino.readline().decode('utf-8').strip()  # Read until '\n'
+    response = arduino.readline().decode('utf-8')  #.strip() 
+    #print(f"Arduino says: {response}")
+    print({response})
+
+#send_command('a')  # Turn LED on
+time.sleep(2)
+#send_command('a')  # Turn LED off
+
+#arduino.close()
+root.mainloop()
+
