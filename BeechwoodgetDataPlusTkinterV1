@@ -1,3 +1,6 @@
+#Python code running on a PiZero W
+
+
 import serial
 import time
 import tkinter as tk
