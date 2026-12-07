@@ -21,7 +21,8 @@
 #include <BMP180I2C.h>
 
 #define I2C_ADDRESS 0x77
-
+long int timecount=0;
+bool latch=1;
 //create an BMP180 object using the I2C interface
 BMP180I2C bmp180(I2C_ADDRESS);
 char incomingByte;
@@ -109,5 +110,17 @@ void loop() {
       delay(500);
       digitalWrite(13, LOW);
     }
+    
   }
+  if(analogRead(A0)>400 && latch==1)
+   {
+    Serial.println("m");
+    timecount=millis();
+    latch=0;
+   } 
+   if(millis()-timecount>8000)
+   {
+latch=1;
+timecount=0;
+   }
 }
